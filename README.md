@@ -26,9 +26,14 @@ Cloud) incluye lo necesario:
 - Una base de datos MySQL (se crea gratis desde hPanel).
 - Acceso a Administrador de archivos o FTP.
 
-No necesitas SSH ni Node.js. Composer ya viene resuelto: la carpeta
-`vendor/` con las librerías (Dompdf para PDF, PhpWord para Word) va
-incluida en este repositorio.
+No necesitas SSH ni Node.js. Las librerías de Composer (Dompdf para PDF,
+PhpWord para Word) no se versionan en el repositorio de git — se
+instalan aparte, de una de estas dos formas (ver paso 2):
+
+- **Sin SSH:** te comparto un archivo `vendor.zip` ya listo; solo lo
+  descomprimes dentro de la carpeta del proyecto.
+- **Con SSH/Composer** (planes Business/Cloud de Hostinger): ejecutas
+  `composer install --no-dev` tú mismo.
 
 ## Guía de despliegue paso a paso
 
@@ -57,6 +62,15 @@ travel_Partner/
 ├── public/       ← esto es lo unico que se sube a public_html
 └── .env          ← credenciales (créalo tu, ver paso 3)
 ```
+
+Antes de subir, resuelve la carpeta `vendor/` (no viene en el
+repositorio de git):
+
+- **Opción A — sin SSH:** descomprime el `vendor.zip` que te compartí
+  dentro de la carpeta raíz del proyecto (debe quedar como
+  `travel_Partner/vendor/...`).
+- **Opción B — con SSH/Composer:** desde la raíz del proyecto ejecuta
+  `composer install --no-dev --optimize-autoloader`.
 
 **Recomendado:** en hPanel, sube TODO el contenido de la carpeta
 `travel_Partner/` (incluyendo `app/`, `vendor/`, `database/`, `.env`) a
