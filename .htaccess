@@ -1,0 +1,7 @@
+# Salvaguarda: si por error el dominio apunta a la raiz del proyecto en
+# lugar de a la carpeta /public, este archivo bloquea el acceso directo
+# a todo excepto la carpeta public/. Lo correcto en Hostinger es apuntar
+# el document root (o el contenido de public_html) a la carpeta /public.
+RewriteEngine On
+RewriteCond %{REQUEST_URI} !^/public/
+RewriteRule ^(.*)$ - [F,L]

@@ -1,0 +1,11 @@
+.env
+.DS_Store
+Thumbs.db
+*.log
+
+# Contenido subido por los usuarios (logos, fotos de hoteles, etc.)
+public/assets/uploads/*
+!public/assets/uploads/.gitkeep
+
+# Dependencias de Composer (ver README para como obtenerlas)
+/vendor/

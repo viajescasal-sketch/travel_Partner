@@ -1,0 +1,31 @@
+# Viajes Casal CRM — configuracion Apache para el directorio publico
+# (este archivo debe quedar en la raiz de public_html en Hostinger).
+
+Options -Indexes
+DirectoryIndex index.php
+
+# Bloquea el acceso directo a archivos de configuracion o sensibles
+# que por error pudieran terminar aqui.
+<FilesMatch "^(\.env|composer\.(json|lock)|\.gitignore|README\.md|schema\.sql)$">
+    Require all denied
+</FilesMatch>
+
+# Evita que se ejecute PHP dentro de la carpeta de imagenes subidas
+# por los usuarios (proteccion adicional contra subida de archivos).
+<IfModule mod_php.c>
+    <Directory "assets/uploads">
+        php_flag engine off
+    </Directory>
+</IfModule>
+<FilesMatch "\.(php|phtml|php\d)$">
+    <If "%{REQUEST_URI} =~ m#^/assets/uploads/#">
+        Require all denied
+    </If>
+</FilesMatch>
+
+# Cabeceras de seguridad basicas
+<IfModule mod_headers.c>
+    Header always set X-Content-Type-Options "nosniff"
+    Header always set X-Frame-Options "SAMEORIGIN"
+    Header always set Referrer-Policy "strict-origin-when-cross-origin"
+</IfModule>

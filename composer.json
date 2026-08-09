@@ -1,0 +1,23 @@
+{
+    "name": "viajescasal/travel-partner-crm",
+    "description": "CRM para Viajes Casal: gestion de reservas y generacion de confirmaciones en PDF y Word",
+    "type": "project",
+    "license": "proprietary",
+    "require": {
+        "php": ">=8.1",
+        "ext-pdo": "*",
+        "ext-mysqli": "*",
+        "dompdf/dompdf": "^3.0",
+        "phpoffice/phpword": "^1.2",
+        "vlucas/phpdotenv": "^5.6"
+    },
+    "autoload": {
+        "psr-4": {
+            "App\\": "app/"
+        }
+    },
+    "config": {
+        "optimize-autoloader": true,
+        "sort-packages": true
+    }
+}
