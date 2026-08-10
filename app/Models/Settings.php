@@ -36,9 +36,9 @@ final class Settings
     {
         $stmt = Database::connection()->prepare(
             'INSERT INTO settings (setting_key, setting_value) VALUES (:k, :v)
-             ON DUPLICATE KEY UPDATE setting_value = :v'
+             ON DUPLICATE KEY UPDATE setting_value = :v2'
         );
-        $stmt->execute(['k' => $key, 'v' => $value]);
+        $stmt->execute(['k' => $key, 'v' => $value, 'v2' => $value]);
         self::$cache = null;
     }
 
